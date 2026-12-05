@@ -7,6 +7,8 @@
     { "src": "^/$", "has": [{ "type": "host", "value": "linc.sunflower.co.zw" }], "dest": "/linc/index.html" },
     { "src": "^/(?!linc/)(.*)$", "has": [{ "type": "host", "value": "linc.sunflower.co.zw" }], "dest": "/linc/$1" },
     { "src": "^/$", "has": [{ "type": "host", "value": "cv.sunflower.co.zw" }], "dest": "/cv/index.html" },
+    { "src": "^/$", "has": [{ "type": "host", "value": "inzwi.sunflower.co.zw" }], "dest": "/inzwi/index.html" },
+    { "src": "^/(?!inzwi/)(.*)$", "has": [{ "type": "host", "value": "inzwi.sunflower.co.zw" }], "dest": "/inzwi/$1" },
     { "handle": "filesystem" }
   ]
 }
