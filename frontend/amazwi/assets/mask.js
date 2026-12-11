@@ -1,7 +1,7 @@
 // Amazwi's mask on the website. Data: window.AMAZWI_MASKS (assets/masks.js, made by the Windows
 // app's src/appui/mask/export.py). Same rules as the apps' MaskDeck:
-//   - the LOGO is the official mark (D.main), still; logo(svg, pal, true) shifts between the main marks;
-//   - the STAGE draws the tsero basket, which folds into the official mark and stays.
+//   - the official LOGO is the tsero basket on the disc, still (logo(), hero());
+//   - the STAGE is the apps' motion: the tsero folds into the main face, then the faces in turn.
 // Lines undraw and redraw; the edge pattern stays when the next mark shares it. "Reduce motion"
 // shows the mark still. face() draws a face alone (no disc, no edge) for icons on the page.
 (() => {
@@ -100,19 +100,22 @@
     document.documentElement.classList.toggle('still', !p);   // CSS motion (ripples) stops too
   }
 
-  // The logo: the official mark. With cycle, the main marks one after another.
-  function logo(svg, palette = 'brand', cycle = false) {
-    const m = Mask(svg, palette);
-    let i = Math.max(0, D.mains.findIndex(x => x.id === D.main));
-    m.show(D.mains[i], 0);
-    if (cycle) every(5200, () => { if (m.busy) return; i = (i + 1) % D.mains.length; m.show(D.mains[i], 900); });
+  // The official logo: the tsero basket on the disc, still.
+  function tsero(svg, palette = 'brand', weight = 1.8) {   // weight: thicker lines, so it reads small
+    const pal = PAL[palette];
+    svg.setAttribute('viewBox', '0 0 120 120');
+    const t = group(D.tsero.map(sh => sh.stroke ? {...sh, width: sh.width * weight} : sh), pal); t.style.transformOrigin = '60px 60px';
+    svg.replaceChildren(el('circle', {cx: 60, cy: 60, r: D.disc.r, fill: pal.disc}), t);
+    return t;
   }
+  function logo(svg, palette = 'brand') { tsero(svg, palette, 2.4); }
 
-  // The hero: the basket folds into the official mark, which stays.
+  // The hero: the tsero turns in once and stays.
   function hero(svg) {
-    const m = Mask(svg, 'brand'), main = mainMark(D.main);
-    if (reduce) return m.show(main, 0);
-    return m.basket().then(() => m.show(main, 1600));
+    const t = tsero(svg, 'brand', 1.8);
+    if (reduce) return Promise.resolve();
+    return t.animate([{transform: 'rotate(-120deg) scale(.6)', opacity: 0}, {transform: 'none', opacity: 1}],
+                     {duration: 1600, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both'}).finished;
   }
 
   // The stage: the basket, the main, then every face in turn (as in the apps).
@@ -133,7 +136,7 @@
       .then(() => every(3400, step));
   }
 
-  window.AmazwiMask = {Mask, logo, hero, stage, every, face, wordmark, setPlaying, get playing() { return playing; }, mainMark, maskMark};
+  window.AmazwiMask = {Mask, logo, tsero, hero, stage, every, face, wordmark, setPlaying, get playing() { return playing; }, mainMark, maskMark};
   document.addEventListener('click', e => { if (e.target.closest('[data-motion-toggle]')) setPlaying(!playing); });
   document.addEventListener('DOMContentLoaded', () => setPlaying(playing));
 })();
