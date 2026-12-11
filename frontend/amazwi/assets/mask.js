@@ -2,8 +2,8 @@
 // app's src/appui/mask/export.py). Same rules as the apps' MaskDeck:
 //   - the LOGO is the official mark (D.main), still; logo(svg, pal, true) shifts between the main marks;
 //   - the STAGE draws the tsero basket, which folds into the official mark and stays.
-// Lines undraw and redraw; the edge pattern stays when the next mark shares it. One Pause button
-// stops all motion, and "reduce motion" shows the main mark still.
+// Lines undraw and redraw; the edge pattern stays when the next mark shares it. "Reduce motion"
+// shows the mark still. face() draws a face alone (no disc, no edge) for icons on the page.
 (() => {
   const D = window.AMAZWI_MASKS, NS = 'http://www.w3.org/2000/svg';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -80,6 +80,13 @@
     svg.replaceChildren(group(W.shapes, {ink: color, disc: color}));
   }
 
+  // A face alone: just the drawing, no disc and no edge (for icons on the page).
+  function face(svg, id, color = '#111111') {
+    const F = D.faces[id];
+    svg.setAttribute('viewBox', '26 26 68 68');
+    svg.replaceChildren(group(F.shapes, {ink: color, disc: 'none'}));
+  }
+
   // ---- one clock for everything that moves, with one Pause --------------------------------------
   let playing = !reduce;
   const ticks = [];
@@ -126,7 +133,7 @@
       .then(() => every(3400, step));
   }
 
-  window.AmazwiMask = {Mask, logo, hero, stage, every, wordmark, setPlaying, get playing() { return playing; }, mainMark, maskMark};
+  window.AmazwiMask = {Mask, logo, hero, stage, every, face, wordmark, setPlaying, get playing() { return playing; }, mainMark, maskMark};
   document.addEventListener('click', e => { if (e.target.closest('[data-motion-toggle]')) setPlaying(!playing); });
   document.addEventListener('DOMContentLoaded', () => setPlaying(playing));
 })();
