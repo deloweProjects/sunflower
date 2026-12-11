@@ -1,7 +1,7 @@
 // Amazwi's mask on the website. Data: window.AMAZWI_MASKS (assets/masks.js, made by the Windows
 // app's src/appui/mask/export.py). Same rules as the apps' MaskDeck:
-//   - the LOGO shifts between the main marks (the main candidates);
-//   - the STAGE shifts between the faces, as the apps do.
+//   - the LOGO is the official mark (D.main), still; logo(svg, pal, true) shifts between the main marks;
+//   - the STAGE draws the tsero basket, which folds into the official mark and stays.
 // Lines undraw and redraw; the edge pattern stays when the next mark shares it. One Pause button
 // stops all motion, and "reduce motion" shows the main mark still.
 (() => {
@@ -90,14 +90,22 @@
     document.querySelectorAll('[data-motion-toggle]').forEach(b => {
       b.setAttribute('aria-pressed', String(!p)); b.textContent = p ? 'Pause motion' : 'Play motion';
     });
+    document.documentElement.classList.toggle('still', !p);   // CSS motion (ripples) stops too
   }
 
-  // The logo: the main marks, one after another.
-  function logo(svg, palette = 'brand') {
+  // The logo: the official mark. With cycle, the main marks one after another.
+  function logo(svg, palette = 'brand', cycle = false) {
     const m = Mask(svg, palette);
     let i = Math.max(0, D.mains.findIndex(x => x.id === D.main));
     m.show(D.mains[i], 0);
-    every(5200, () => { if (m.busy) return; i = (i + 1) % D.mains.length; m.show(D.mains[i], 900); });
+    if (cycle) every(5200, () => { if (m.busy) return; i = (i + 1) % D.mains.length; m.show(D.mains[i], 900); });
+  }
+
+  // The hero: the basket folds into the official mark, which stays.
+  function hero(svg) {
+    const m = Mask(svg, 'brand'), main = mainMark(D.main);
+    if (reduce) return m.show(main, 0);
+    return m.basket().then(() => m.show(main, 1600));
   }
 
   // The stage: the basket, the main, then every face in turn (as in the apps).
@@ -118,7 +126,7 @@
       .then(() => every(3400, step));
   }
 
-  window.AmazwiMask = {Mask, logo, stage, wordmark, setPlaying, get playing() { return playing; }, mainMark, maskMark};
+  window.AmazwiMask = {Mask, logo, hero, stage, every, wordmark, setPlaying, get playing() { return playing; }, mainMark, maskMark};
   document.addEventListener('click', e => { if (e.target.closest('[data-motion-toggle]')) setPlaying(!playing); });
   document.addEventListener('DOMContentLoaded', () => setPlaying(playing));
 })();

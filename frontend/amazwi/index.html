@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amazwi: a voice companion for blind people</title>
-  <meta name="description" content="Amazwi talks with you in English, Shona or Ndebele, reads the screen and uses your computer or phone for you. It asks before anything you can't undo.">
-  <meta name="theme-color" content="#111111">
-  <meta property="og:title" content="Amazwi: a voice companion for blind people">
-  <meta property="og:description" content="Speak in English, Shona or Ndebele. Amazwi reads the screen and uses your computer or phone for you.">
+  <title>Amazwi: speak, and it happens</title>
+  <meta name="description" content="Amazwi opens up computers and phones to blind and visually impaired people, by voice alone, in English, Shona and Ndebele. Simple, affordable, honest. Made in Zimbabwe.">
+  <meta name="theme-color" content="#0e0d0b">
+  <meta property="og:title" content="Amazwi: speak, and it happens">
+  <meta property="og:description" content="Technology, by voice alone. In English, Shona and Ndebele. Made in Zimbabwe.">
   <meta property="og:image" content="assets/logo.svg">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="assets/masks.js" defer></script>
   <script src="assets/mask.js" defer></script>
@@ -24,13 +24,13 @@
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Amazwi, home">
         <svg class="logo" data-logo aria-hidden="true"></svg>
-        <svg class="wordmark" data-wordmark="#111111" aria-hidden="true"></svg>
+        <svg class="wordmark" data-wordmark="#f4efe4" aria-hidden="true"></svg>
       </a>
       <nav class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="#what">What it does</a></li>
-          <li><a href="#languages">Languages</a></li>
-          <li><a href="#safety">Safety</a></li>
+          <li><a href="#promise">Why Amazwi</a></li>
+          <li><a href="#community">Our story</a></li>
+          <li><a href="#trust">Trust</a></li>
           <li><a class="pill" href="#start">Get Amazwi</a></li>
         </ul>
       </nav>
@@ -38,95 +38,160 @@
   </header>
 
   <main id="main">
+    <!-- 1. The mark, the name, the promise -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap">
-        <div class="hero-text">
-          <p class="kicker"><span lang="nd">Amazwi</span> · words, voices</p>
-          <h1 id="hero-title">Speak. <em>Amazwi</em> does the rest.</h1>
-          <p class="lede">A voice companion for blind and visually impaired people. Talk in English, Shona or Ndebele, and Amazwi reads the screen and uses your computer or phone for you.</p>
-          <div class="actions">
-            <a class="btn primary" href="#start">Get Amazwi</a>
-            <a class="link" href="#what">See what it does <span aria-hidden="true">→</span></a>
-          </div>
+        <div class="mark">
+          <span class="ripple" aria-hidden="true"></span><span class="ripple" aria-hidden="true"></span><span class="ripple" aria-hidden="true"></span>
+          <svg data-hero role="img" aria-label="The Amazwi mark: a round mask with closed eyes and an open mouth, ringed with a woven pattern"></svg>
         </div>
-        <div class="hero-mark">
-          <svg data-stage role="img" aria-label="Amazwi's mark: a mask with closed eyes and an open mouth"></svg>
-          <button type="button" class="motion" data-motion-toggle aria-pressed="false">Pause motion</button>
+        <h1 id="hero-title">
+          <svg class="wordmark big" data-wordmark="#f4efe4" role="img" aria-label="Amazwi"></svg>
+          <span class="tagline">Speak, <em>and it happens.</em></span>
+        </h1>
+        <p class="lede">Computers and phones, opened up to blind and visually impaired people. By voice alone, in English, Shona and Ndebele.</p>
+        <div class="actions">
+          <a class="btn primary" href="#start">Get Amazwi, free</a>
+          <a class="link" href="#hear">Hear how it works</a>
+        </div>
+        <button type="button" class="motion" data-motion-toggle aria-pressed="false">Pause motion</button>
+      </div>
+    </section>
+
+    <!-- 2. Speak, and it happens: what you say, what Amazwi does -->
+    <section class="hear" id="hear" aria-labelledby="hear-title">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2 id="hear-title">You say it. <em>Amazwi does it,</em> and tells you what happened.</h2>
+        <ol class="exchanges" data-exchanges>
+          <li>
+            <p class="who">You say <span class="in">in English</span></p>
+            <p class="said">“Read me my newest email.”</p>
+            <p class="who">Amazwi</p>
+            <p class="does">Opens Gmail and reads it to you: who it is from, and what they want. Then asks if you'd like to reply.</p>
+          </li>
+          <li>
+            <p class="who">You say <span class="in">in chiShona</span></p>
+            <p class="said" lang="sn">“Vhura WhatsApp.”</p>
+            <p class="who">Amazwi</p>
+            <p class="does">Opens WhatsApp, and asks in Shona who you would like to message.</p>
+          </li>
+          <li>
+            <p class="who">You say <span class="in">in isiNdebele</span></p>
+            <p class="said" lang="nd">“Ngifundele lelikhasi.”</p>
+            <p class="who">Amazwi</p>
+            <p class="does">Reads the page: what it is, what it asks of you, and any deadline. In Ndebele.</p>
+          </li>
+          <li>
+            <p class="who">You say <span class="in">on Android</span></p>
+            <p class="said">“What's in front of me?”</p>
+            <p class="who">Amazwi</p>
+            <p class="does">Looks through the camera and describes it: a sign, a label, a banknote, a room.</p>
+          </li>
+          <li>
+            <p class="who">You say</p>
+            <p class="said">“Send it.”</p>
+            <p class="who">Amazwi</p>
+            <p class="does">Stops first: “Send this email to your lecturer? Say confirm or cancel.” Nothing is sent until you answer.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. The three promises -->
+    <section class="promise" id="promise" aria-labelledby="promise-title">
+      <div class="wrap">
+        <p class="eyebrow">Why Amazwi</p>
+        <h2 id="promise-title">Technology belongs to everyone. <em>Your voice is enough.</em></h2>
+        <div class="pillars">
+          <article>
+            <img src="assets/art/glyph-sun.svg" alt="">
+            <h3>Access, by voice alone</h3>
+            <p>No mouse, no memorised shortcuts, no pressing Tab fifty times. Say what you want in your own words, the way you would ask a friend. Amazwi reads the screen, clicks, types and scrolls for you.</p>
+          </article>
+          <article>
+            <img src="assets/art/glyph-diamond.svg" alt="">
+            <h3>Simple, and within reach</h3>
+            <p>It runs on the Windows computer or Android phone you already have. Free to download, and the basics work offline at no cost. For conversation, you top up a little at a time with EcoCash, not a screen reader licence that costs over a thousand dollars.</p>
+          </article>
+          <article>
+            <img src="assets/art/glyph-knot.svg" alt="">
+            <h3>Honest, always</h3>
+            <p>Amazwi says what it did, and says so when it is not sure. It asks before anything you can't undo, keeps your passwords and PINs on your device, and never goes silent on you.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <div class="band" aria-hidden="true"></div>
 
-    <section id="what" aria-labelledby="what-title">
+    <!-- 4. Languages -->
+    <section class="languages" aria-labelledby="lang-title">
       <div class="wrap">
-        <header class="section-head">
-          <p class="num" aria-hidden="true">01</p>
-          <h2 id="what-title">Everything by voice alone</h2>
-          <p class="intro">No mouse, no endless Tab key. Say what you want in your own words, and Amazwi tells you what happened and what you can do next.</p>
-        </header>
-        <ul class="features">
-          <li><img src="assets/art/glyph-sun.svg" alt=""><div><h3>Talks with you</h3><p>Ask questions, think out loud, get answers from the web. Replies are short and human.</p></div></li>
-          <li><img src="assets/art/glyph-diamond.svg" alt=""><div><h3>Reads the screen</h3><p>“What is this page asking for?” Amazwi summarises forms, portals and lecture PDFs.</p></div></li>
-          <li><img src="assets/art/glyph-comb.svg" alt=""><div><h3>Uses the device for you</h3><p>Opens apps, taps and clicks, types, scrolls, calls, texts and sends email.</p></div></li>
-          <li><img src="assets/art/glyph-knot.svg" alt=""><div><h3>Looks for you</h3><p>On Android, point the camera and ask what is in front of you.</p></div></li>
-          <li><img src="assets/art/glyph-horns.svg" alt=""><div><h3>Keeps going offline</h3><p>Without internet it still opens apps, reads the screen, taps by name, and tells the time and battery.</p></div></li>
-          <li><img src="assets/art/glyph-rings.svg" alt=""><div><h3>Never goes silent</h3><p>If something fails, Amazwi says so out loud, in your language, instead of freezing.</p></div></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="languages" class="tint" aria-labelledby="lang-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="num" aria-hidden="true">02</p>
-          <h2 id="lang-title">Your language, any time</h2>
-          <p class="intro">Amazwi answers in the language you speak. Switch mid-conversation just by asking.</p>
-        </header>
+        <p class="eyebrow">Your language</p>
+        <h2 id="lang-title">It speaks the way you do.</h2>
+        <p class="intro">Most technology only speaks English. Amazwi answers in the language you use, and you can switch mid-sentence just by asking.</p>
         <ul class="quotes">
-          <li>
-            <p class="lang">English</p>
-            <blockquote lang="en">“Read me this page.”</blockquote>
-            <p class="alt">Or: “Speak English.”</p>
-          </li>
-          <li>
-            <p class="lang">chiShona</p>
-            <blockquote lang="sn">“Ndiverengere peji iri.”</blockquote>
-            <p class="alt">Or: “<span lang="sn">Taura chiShona</span>.”</p>
-          </li>
-          <li>
-            <p class="lang">isiNdebele</p>
-            <blockquote lang="nd">“Ngifundele lelikhasi.”</blockquote>
-            <p class="alt">Or: “<span lang="nd">Khuluma isiNdebele</span>.”</p>
-          </li>
+          <li><p class="lang">English</p><blockquote lang="en">“Speak English.”</blockquote></li>
+          <li><p class="lang">chiShona</p><blockquote lang="sn">“Taura chiShona.”</blockquote></li>
+          <li><p class="lang">isiNdebele</p><blockquote lang="nd">“Khuluma isiNdebele.”</blockquote></li>
         </ul>
-        <img class="art" src="assets/art/rockart.svg" alt="">
       </div>
     </section>
 
-    <section id="safety" class="dark" aria-labelledby="safety-title">
+    <!-- 5. Community: built by listening -->
+    <section class="community" id="community" aria-labelledby="community-title">
+      <div class="wrap">
+        <div class="story-row">
+        <div class="story">
+          <p class="eyebrow">Our story</p>
+          <h2 id="community-title">Built by listening, <em>not guessing.</em></h2>
+          <p class="intro">Amazwi began with a visit, not a line of code. We sat with visually impaired members of the community at <strong>Gateway to Elation</strong> and asked a simple question: what would a tool built for you have to do?</p>
+          <p class="intro">They told us that today's tools need expert training and don't speak our languages. Their four answers became our blueprint.</p>
+        </div>
+        <img class="art" src="assets/art/rockart.svg" alt="">
+        </div>
+        <ol class="expectations">
+          <li><span class="n">1</span><div><h3>Tell me clearly what is on the screen</h3><p>Plain descriptions and summaries, not a list of buttons.</p></div></li>
+          <li><span class="n">2</span><div><h3>Let me control it without guesswork</h3><p>Say the goal; Amazwi finds the way and tells you each step.</p></div></li>
+          <li><span class="n">3</span><div><h3>Make it affordable</h3><p>On the devices people already own, paid in small amounts.</p></div></li>
+          <li><span class="n">4</span><div><h3>Speak my language</h3><p>English, Shona and Ndebele, from the first word.</p></div></li>
+        </ol>
+        <div class="road" aria-labelledby="road-title">
+          <h3 id="road-title">Where we are going</h3>
+          <ol class="timeline">
+            <li class="now"><p class="when">Now</p><p>Amazwi for Windows and Android, in three languages.</p></li>
+            <li><p class="when">Next</p><p>A pilot with 50 to 100 users, alongside the community organisations that work with them every day.</p></li>
+            <li><p class="when">Then</p><p>Speech that works fully offline, for places where data is scarce.</p></li>
+            <li><p class="when">Later</p><p>A small, low-cost Amazwi device: one button to hold, no screen needed.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Trust -->
+    <section class="trust" id="trust" aria-labelledby="trust-title">
       <div class="wrap lock">
-        <header class="section-head">
-          <p class="num" aria-hidden="true">03</p>
-          <h2 id="safety-title">It asks before anything you can’t undo</h2>
-          <p class="intro">Sending, paying, deleting, submitting, logging out: the Safety Lock holds every one of these until you say <strong>“Confirm”</strong>.</p>
-          <p class="intro">Password, PIN, OTP and card fields are hidden before anything leaves your device. Amazwi never reads them.</p>
-        </header>
-        <div class="dialog" role="img" aria-label="Example: Amazwi asks, Send this email to your lecturer? Say Confirm or Cancel.">
-          <p class="dq">Send this email to your lecturer?</p>
+        <div>
+          <p class="eyebrow">Trust</p>
+          <h2 id="trust-title">It asks before anything <em>you can't undo.</em></h2>
+          <p class="intro">Sending, paying, deleting, submitting, signing out: the Safety Lock holds each one until you say “confirm”. In Shona, “hongu”. In Ndebele, “yebo”.</p>
+          <p class="intro">Password, PIN, one-time code and card fields are hidden on your device before anything is sent. Amazwi never reads them out.</p>
+        </div>
+        <div class="dialog" role="img" aria-label="Example: Amazwi asks, Send this email to your lecturer? Say confirm or cancel.">
+          <p class="dq">“Send this email to your lecturer?”</p>
           <p>Amazwi has stopped and is waiting for you.</p>
           <p class="reply"><span>Confirm</span><span>Cancel</span></p>
         </div>
       </div>
     </section>
 
-    <section id="start" aria-labelledby="start-title">
+    <!-- 7. Get it -->
+    <section class="start" id="start" aria-labelledby="start-title">
       <div class="wrap">
-        <header class="section-head">
-          <p class="num" aria-hidden="true">04</p>
-          <h2 id="start-title">Get Amazwi</h2>
-          <p class="intro">Sign in with your Google account. New accounts get a little free credit, and you top up with EcoCash when you need more.</p>
-        </header>
+        <p class="eyebrow">Get Amazwi</p>
+        <h2 id="start-title">Start speaking today.</h2>
+        <p class="intro">Free to download. Sign in with your Google account and get a little free credit to begin. Top up with EcoCash whenever you need more.</p>
         <div class="platforms">
           <div>
             <h3>Windows</h3>
@@ -152,15 +217,15 @@
   </main>
 
   <footer class="site-footer">
-    <div class="scene"><img src="assets/art/animals.svg" alt=""></div>
     <div class="wrap">
       <div class="foot-brand">
-        <svg class="logo" data-logo="mono" aria-hidden="true"></svg>
+        <svg class="logo" data-logo aria-hidden="true"></svg>
         <svg class="wordmark" data-wordmark="#f4efe4" aria-hidden="true"></svg>
       </div>
+      <p class="foot-line">Speak, and it happens.</p>
       <div class="foot-text">
-        <p>Made in Zimbabwe. Powered by CAIMEx.</p>
-        <p>AI can make mistakes. Always check important forms.</p>
+        <p>Made in Zimbabwe by students at NUST, with the community at Gateway to Elation. Powered by CAIMEx.</p>
+        <p><span lang="nd">Amazwi</span> means “words, voices”. AI can make mistakes: always check important forms.</p>
       </div>
     </div>
   </footer>
@@ -168,9 +233,13 @@
   <script>
     addEventListener('DOMContentLoaded', () => {
       const M = window.AmazwiMask;
-      document.querySelectorAll('[data-logo]').forEach(s => M.logo(s, s.dataset.logo || 'brand'));
+      document.querySelectorAll('[data-logo]').forEach(s => M.logo(s, 'brand'));
       document.querySelectorAll('[data-wordmark]').forEach(s => M.wordmark(s, s.dataset.wordmark));
-      M.stage(document.querySelector('[data-stage]'), null);
+      M.hero(document.querySelector('[data-hero]'));
+      // "How it works": one exchange lit at a time (all of them stay readable; nothing is hidden).
+      const items = [...document.querySelectorAll('[data-exchanges] li')];
+      let i = 0; items[0].classList.add('on');
+      M.every(4200, () => { items[i].classList.remove('on'); i = (i + 1) % items.length; items[i].classList.add('on'); });
     });
   </script>
 </body>
