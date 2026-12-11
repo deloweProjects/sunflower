@@ -8,6 +8,7 @@ deployed by Vercel on every push to `main`.
 | https://sunflower.co.zw (and `www.`) | `frontend/index.html`: the home page, with Linc pinned as a project |
 | https://linc.sunflower.co.zw | `frontend/linc/`: the Linc landing page (Windows download, Android closed-test sign-up) |
 | https://sunflower.co.zw/linc/ | the same landing page, by path |
+| https://amazwi.sunflower.co.zw (and `amazwe.`) | `frontend/amazwi/`: the Amazwi site (a copy of `amazwi/web/`) |
 
 ## How it connects
 
@@ -29,6 +30,7 @@ thing plus `"outputDirectory": "frontend"` in case the Vercel root directory is 
 frontend/index.html       home page (generated, see tools/)
 frontend/linc-icon-sm.webp
 frontend/linc/            the Linc landing page: index.html, privacy.html, img/ (screenshots, video, wallpaper)
+frontend/amazwi/          the Amazwi site: index.html, styles.css, assets/ (copied from the amazwi repo's web/)
 frontend/vercel.json      host routing
 vercel.json               same routing + outputDirectory
 tools/gen_home.py         writes frontend/index.html (python tools/gen_home.py)
@@ -44,6 +46,9 @@ tools/logo.js             the morphing dot-logo code (a copy is embedded by the 
 - **Linc landing page:** it is a copy of `LincApp/index.html` (deloweProjects/LincApp, GitHub Pages).
   Change it there, copy it here, and change the one `og:image` line to the `linc.sunflower.co.zw` URL.
   Keep both copies identical.
+- **Amazwi site:** it is a copy of `web/` in the amazwi repo (deloweProjects/amazwi). Change it there,
+  then copy `index.html`, `styles.css` and `assets/` (without `assets/concepts/`) into `frontend/amazwi/`.
+  `amazwi.` and `amazwe.sunflower.co.zw` are routed to it in both `vercel.json` files.
 - **Domain:** `linc.sunflower.co.zw` must be listed under the Vercel project, Settings, Domains, and DNS
   must point at Vercel. Both are done.
 - **Vercel root directory is `frontend`.** Do not rename that folder without changing the setting.
