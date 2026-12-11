@@ -8,7 +8,7 @@ deployed by Vercel on every push to `main`.
 | https://sunflower.co.zw (and `www.`) | `frontend/index.html`: the home page, with Linc pinned as a project |
 | https://linc.sunflower.co.zw | `frontend/linc/`: the Linc landing page (Windows download, Android closed-test sign-up) |
 | https://sunflower.co.zw/linc/ | the same landing page, by path |
-| https://amazwi.sunflower.co.zw (and `amazwe.`) | `frontend/amazwi/`: the Amazwi site (a copy of `amazwi/web/`) |
+| https://amazwi.sunflower.co.zw (and `amazwe.`) | `frontend/amazwi/`: the Amazwi site (a copy of `amazwi/web/`); downloads go to github.com/deloweProjects/amazwi-app/releases/latest. `/inzwi/` redirects here. Full flow: `web/README.md` in the amazwi repo |
 
 ## How it connects
 
