@@ -8,7 +8,7 @@ deployed by Vercel on every push to `main`.
 | https://sunflower.co.zw (and `www.`) | `frontend/index.html`: the home page, with Linc pinned as a project |
 | https://linc.sunflower.co.zw | `frontend/linc/`: the Linc landing page (Windows download, Android closed-test sign-up) |
 | https://sunflower.co.zw/linc/ | the same landing page, by path |
-| https://amazwi.sunflower.co.zw (and `amazwe.`) | `frontend/amazwi/`: the Amazwi site (a copy of `amazwi/web/`); downloads go to github.com/deloweProjects/amazwi-app/releases/latest. `/inzwi/` redirects here. Full flow: `web/README.md` in the amazwi repo |
+| https://amazwi.sunflower.co.zw | `frontend/amazwi/`: the Amazwi site (a copy of `amazwi/web/`); downloads go to github.com/deloweProjects/amazwi-app/releases/latest. `/inzwi/` redirects here. Full flow: `web/README.md` in the amazwi repo |
 
 ## How it connects
 
@@ -48,7 +48,7 @@ tools/logo.js             the morphing dot-logo code (a copy is embedded by the 
   Keep both copies identical.
 - **Amazwi site:** it is a copy of `web/` in the amazwi repo (deloweProjects/amazwi). Change it there,
   then copy `index.html`, `styles.css` and `assets/` (without `assets/concepts/`) into `frontend/amazwi/`.
-  `amazwi.` and `amazwe.sunflower.co.zw` are routed to it in both `vercel.json` files.
+  `amazwi.sunflower.co.zw` is routed to it in both `vercel.json` files.
 - **Domain:** `linc.sunflower.co.zw` must be listed under the Vercel project, Settings, Domains, and DNS
   must point at Vercel. Both are done.
 - **Vercel root directory is `frontend`.** Do not rename that folder without changing the setting.

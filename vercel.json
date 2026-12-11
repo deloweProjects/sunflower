@@ -8,8 +8,6 @@
     { "src": "^/(?!linc/)(.*)$", "has": [{ "type": "host", "value": "linc.sunflower.co.zw" }], "dest": "/linc/$1" },
     { "src": "^/$", "has": [{ "type": "host", "value": "amazwi.sunflower.co.zw" }], "dest": "/amazwi/index.html" },
     { "src": "^/(?!amazwi/)(.*)$", "has": [{ "type": "host", "value": "amazwi.sunflower.co.zw" }], "dest": "/amazwi/$1" },
-    { "src": "^/$", "has": [{ "type": "host", "value": "amazwe.sunflower.co.zw" }], "dest": "/amazwi/index.html" },
-    { "src": "^/(?!amazwi/)(.*)$", "has": [{ "type": "host", "value": "amazwe.sunflower.co.zw" }], "dest": "/amazwi/$1" },
     { "src": "^/$", "has": [{ "type": "host", "value": "cv.sunflower.co.zw" }], "dest": "/cv/index.html" },
     { "src": "^/inzwi(/.*)?$", "status": 308, "headers": { "Location": "https://amazwi.sunflower.co.zw/" } },
     { "handle": "filesystem" }
