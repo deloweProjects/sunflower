@@ -101,18 +101,18 @@
   }
 
   // The official logo: the tsero basket on the disc, still.
-  function tsero(svg, palette = 'brand', weight = 1.8) {   // weight: thicker lines, so it reads small
+  function tsero(svg, palette = 'brand') {         // D.logo: the tsero with thick, clean lines
     const pal = PAL[palette];
     svg.setAttribute('viewBox', '0 0 120 120');
-    const t = group(D.tsero.map(sh => sh.stroke ? {...sh, width: sh.width * weight} : sh), pal); t.style.transformOrigin = '60px 60px';
+    const t = group(D.logo, pal); t.style.transformOrigin = '60px 60px';
     svg.replaceChildren(el('circle', {cx: 60, cy: 60, r: D.disc.r, fill: pal.disc}), t);
     return t;
   }
-  function logo(svg, palette = 'brand') { tsero(svg, palette, 2.4); }
+  function logo(svg, palette = 'brand') { tsero(svg, palette); }
 
   // The hero: the tsero turns in once and stays.
   function hero(svg) {
-    const t = tsero(svg, 'brand', 1.8);
+    const t = tsero(svg, 'brand');
     if (reduce) return Promise.resolve();
     return t.animate([{transform: 'rotate(-120deg) scale(.6)', opacity: 0}, {transform: 'none', opacity: 1}],
                      {duration: 1600, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both'}).finished;
