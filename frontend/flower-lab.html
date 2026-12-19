@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sunflower lab</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;font:12px/1.4 ui-monospace,Consolas,monospace;color:#2a1800}
+body{background:var(--bg,#f6b300);transition:background .3s}
+canvas{display:block;width:100%;height:100%}
+.ui{position:fixed;left:14px;top:14px;display:grid;gap:10px;padding:14px;border-radius:14px;background:rgba(255,250,235,.78);backdrop-filter:blur(12px);min-width:230px}
+.ui label{display:grid;grid-template-columns:90px 1fr 34px;align-items:center;gap:8px}
+.ui input[type=range]{width:100%}
+.ui .row{display:flex;gap:6px;flex-wrap:wrap}
+.ui button{font:inherit;padding:5px 9px;border-radius:8px;border:1px solid rgba(0,0,0,.2);background:#fff;cursor:pointer}
+.ui b{font-size:13px}
+.ui small{opacity:.6}
+</style>
+</head>
+<body>
+<div class="ui">
+  <b>Sunflower lab</b>
+  <small>drag to orbit · scroll to zoom · edit assets/sunflower/*.js and reload</small>
+  <label>open <input id="open" type="range" min="0" max="1" step=".01" value="1"><span></span></label>
+  <label>exposure <input id="exp" type="range" min=".4" max="2.4" step=".01" value="1"><span></span></label>
+  <label>sun <input id="sun" type="range" min="0" max="6" step=".05" value="2.2"><span></span></label>
+  <label>back light <input id="back" type="range" min="0" max="6" step=".05" value="2.2"><span></span></label>
+  <label>sky <input id="env" type="range" min="0" max="2" step=".01" value=".55"><span></span></label>
+  <div class="row">
+    <button data-bg="#f6b300">yellow</button><button data-bg="#fff7df">cream</button><button data-bg="#9fc3ea">sky</button><button data-bg="#231904">dusk</button><button data-bg="#0b0b0b">black</button>
+  </div>
+  <div class="row"><button id="rebuild">new flower</button><button id="spin">auto-turn</button><button id="bloom">replay bloom</button></div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createSunflower } from './assets/sunflower/flower.js';
+import { createLighting, setupRenderer } from './assets/sunflower/lighting.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+setupRenderer(renderer);
+renderer.setClearColor(0, 0);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, .05, 100);
+camera.position.set(0, .2, 8);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.target.set(0, -.2, 0);
+const light = createLighting(renderer, scene);
+
+let flower, auto = false;
+function build() {
+  if (flower) scene.remove(flower.root);
+  flower = createSunflower({ renderer });
+  scene.add(flower.root);
+}
+build();
+
+const $ = (id) => document.getElementById(id);
+function bind(id, fn) { const el = $(id), out = el.nextElementSibling; const f = () => { out.textContent = (+el.value).toFixed(2); fn(+el.value); }; el.addEventListener('input', f); f(); }
+bind('exp', v => renderer.toneMappingExposure = v);
+bind('sun', v => light.sun.intensity = v);
+bind('back', v => light.back.intensity = v);
+bind('env', v => scene.environmentIntensity = v);
+bind('open', () => {});
+document.querySelectorAll('[data-bg]').forEach(b => b.onclick = () => document.body.style.setProperty('--bg', b.dataset.bg));
+$('rebuild').onclick = build;
+$('spin').onclick = () => auto = !auto;
+$('bloom').onclick = build;
+
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+renderer.setSize(innerWidth, innerHeight);
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const T = clock.getElapsedTime();
+  flower.setPose({ scale: 1, ry: auto ? T * .4 : 0 });
+  flower.setOpen(+$('open').value, T);
+  flower.updateStem(-6, { T, groundX: .3 });
+  light.follow(flower, camera);
+  controls.update();
+  renderer.render(scene, camera);
+});
+window.lab = { renderer, scene, camera, get flower() { return flower; }, light };
+</script>
+</body>
+</html>
