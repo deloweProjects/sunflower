@@ -27,7 +27,8 @@ thing plus `"outputDirectory": "frontend"` in case the Vercel root directory is 
 ## Layout
 
 ```
-frontend/index.html       home page (generated, see tools/)
+frontend/index.html       home page (hand-edited)
+frontend/assets/sunflower/ the 3D sunflower module (see below); frontend/flower-lab.html views it alone
 frontend/linc-icon-sm.webp
 frontend/linc/            the Linc landing page: index.html, privacy.html, img/ (screenshots, video, wallpaper)
 frontend/amazwi/          the Amazwi site: index.html, styles.css, assets/ (copied from the amazwi repo's web/)
@@ -39,10 +40,19 @@ tools/logo.js             the morphing dot-logo code (a copy is embedded by the 
 
 ## Working on it
 
-- **Home page:** edit `tools/gen_home.py`, run it, commit the new `frontend/index.html`. Black and white
-  only, light/dark by the browser. The logo morphs through five dot designs every 5 s; the big
-  background word is an SVG of running outlines; the Linc card is a 3D card (Atropos 2.0.2 from
-  jsDelivr); clicking it plays a full-screen transition into the Linc page.
+- **Home page:** edit `frontend/index.html` directly (`tools/gen_home.py` is an older black-and-white
+  version and no longer matches). One warm page; dark mode is the same page at dusk. The sunflower is fixed
+  on screen; every element with `data-pose` (`data-pose-m` on phones) is a keyframe for where it sits and
+  how it turns, and the scroll engine inline in `index.html` eases between them. "How we work" pins and
+  scrolls sideways while the flower lies flat and rolls. Without WebGL the flat `assets/sunflower.webp`
+  follows the same poses. Project cards are 3D cards (Atropos 2.0.2).
+- **The 3D sunflower:** its own module in `frontend/assets/sunflower/` (Three.js 0.170 from jsDelivr):
+  `flower.js` the model (petals, seed head, bracts, stem, leaves; `LOOK` at the top holds the main numbers),
+  `textures.js` the painted textures (petal veins and outline, the floret disc, green parts), `lighting.js`
+  the sky, sun, back light and tone mapping, `page.js` the home-page hook. Open `/flower-lab.html` on the
+  local server to orbit the flower on its own with sliders for opening, exposure and the lights.
+  AI-made or photographed surface textures go in `frontend/assets/sunflower/textures/` and are listed in its
+  `manifest.json` (`{}` = painted textures); that folder's README has the sizes, orientations and prompts.
 - **Linc landing page:** it is a copy of `LincApp/index.html` (deloweProjects/LincApp, GitHub Pages).
   Change it there, copy it here, and change the one `og:image` line to the `linc.sunflower.co.zw` URL.
   Keep both copies identical.
