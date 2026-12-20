@@ -210,7 +210,8 @@ h2 b{font-weight:700}
 /* projects */
 .proj-sec{display:grid;grid-template-columns:1fr;gap:44px;align-items:center}
 @media (min-width:920px){.proj-sec{grid-template-columns:1.05fr .95fr;gap:70px}.proj-sec.flip .vis{order:-1}}
-.proj-sec .txt{padding:clamp(22px,3vw,34px);border-radius:28px}
+/* the Linc and Amazwi text floats straight on the sky: no panel, no outline */
+.proj-sec .txt{padding:clamp(4px,1vw,10px) 0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .feats{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:16px;max-width:56ch}
 .feats li{position:relative;padding-left:26px;font-size:13.5px;line-height:1.7;color:var(--body)}
 .feats li b{color:var(--ink);font-weight:500}
