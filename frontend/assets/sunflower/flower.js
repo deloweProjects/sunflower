@@ -89,7 +89,7 @@ export function createSunflower({ low = false, renderer } = {}) {
   const shade = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
 
   /* ---------- petals ---------- */
-  const texSets = Array.from({ length: low ? 3 : 6 }, () => petalTextures(low ? 256 : 512));
+  const texSets = Array.from({ length: low ? 3 : 4 }, () => petalTextures(low ? 256 : 512));
   const petalMats = texSets.map((t) => translucent(new THREE.MeshPhysicalMaterial({
     map: t.map, bumpMap: t.bumpMap, bumpScale: 1.6, alphaMap: t.alphaMap, alphaTest: .5, alphaToCoverage: true, premultipliedAlpha: true,
     side: THREE.DoubleSide, roughness: .5, specularIntensity: .6, sheen: .25, sheenRoughness: .5, sheenColor: new THREE.Color(0xffc800),
@@ -98,7 +98,7 @@ export function createSunflower({ low = false, renderer } = {}) {
   /* A strip whose ridges follow the petal outline (petalProfile): a few long pleats along the veins, a crease down
      the middle, margins that roll forward or back, the blade drooping away from the head and some tips curling
      under, then a sideways bend and a twist. */
-  const PSEG = low ? [14, 24] : [24, 40];
+  const PSEG = low ? [12, 20] : [18, 30];
   function petalGeo(L, W, o) {
     const g = new THREE.PlaneGeometry(1, 1, PSEG[0], PSEG[1]), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) {
@@ -176,7 +176,7 @@ export function createSunflower({ low = false, renderer } = {}) {
   discGeo.setAttribute('position', new THREE.Float32BufferAttribute(dPos, 3));
   discGeo.setAttribute('uv', new THREE.Float32BufferAttribute(dUv, 2));
   discGeo.setIndex(dIdx); discGeo.computeVertexNormals();
-  const dt = discTextures(low ? 1024 : 2048, low ? 2400 : LOOK.discFlorets);
+  const dt = discTextures(low ? 1024 : 1536, low ? 2400 : LOOK.discFlorets);
   const disc = new THREE.Mesh(discGeo, new THREE.MeshStandardMaterial({ map: dt.map, bumpMap: dt.bumpMap, bumpScale: 3, roughness: .82 }));
   disc.receiveShadow = true; disc.castShadow = true; spin.add(disc);
 
@@ -236,7 +236,7 @@ export function createSunflower({ low = false, renderer } = {}) {
 
   /* ---------- leaves: heart-shaped, serrated, on a short stalk ---------- */
   function leafGeo() {
-    const g = new THREE.PlaneGeometry(1, 1, low ? 24 : 40, low ? 10 : 16), p = g.attributes.position;
+    const g = new THREE.PlaneGeometry(1, 1, low ? 20 : 30, low ? 8 : 12), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const u = p.getX(i) + .5, v = p.getY(i) * 2;
       let hw;
@@ -255,7 +255,7 @@ export function createSunflower({ low = false, renderer } = {}) {
   loadImageTextures({ petal: petalMats, disc: [disc.material], bract: [bractMat, back.material], stem: [stem.material], leaf: [leafMat] }, renderer);
 
   /* ---------- per-frame ---------- */
-  const t0 = performance.now(), wq = new THREE.Quaternion(), n = new V3(), tmp = new V3();
+  let t0 = performance.now(); const wq = new THREE.Quaternion(), n = new V3(), tmp = new V3();
   const P0 = new V3(), P1 = new V3(), P2 = new V3(), P3 = new V3(), curve = new THREE.CubicBezierCurve3(P0, P1, P2, P3);
 
   return {
@@ -266,6 +266,8 @@ export function createSunflower({ low = false, renderer } = {}) {
       tilt.rotation.set(rx, ry, 0); spin.rotation.z = rz;
     },
     /* open: 0 closed .. 1 open. The petals unfold over the first seconds after load (bloom: false skips that). */
+    /* start the staggered opening of the petals over again from now (e.g. when the flower first becomes visible) */
+    restartBloom() { t0 = performance.now(); },
     setOpen(open, T = 0, { bloom = true, flutter = 1 } = {}) {
       const age = bloom ? (performance.now() - t0) / 1000 : 99;
       for (const p of petals) {

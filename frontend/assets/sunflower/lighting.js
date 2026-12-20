@@ -43,7 +43,7 @@ export function createLighting(renderer, scene, { low = false } = {}) {
   const hemi = new THREE.HemisphereLight(...LIGHT.sky);
   const sun = new THREE.DirectionalLight(...LIGHT.sun);
   sun.castShadow = true;
-  const ms = low ? 1024 : 2048;
+  const ms = low ? 512 : 1024;
   sun.shadow.mapSize.set(ms, ms);
   sun.shadow.bias = -.0004; sun.shadow.normalBias = .015; sun.shadow.radius = 5; sun.shadow.blurSamples = 16;
   const back = new THREE.DirectionalLight(...LIGHT.back);
@@ -69,7 +69,7 @@ export function createLighting(renderer, scene, { low = false } = {}) {
 }
 
 export function setupRenderer(renderer, { low = false } = {}) {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, low ? 1.6 : 1.8));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, low ? 1.3 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   /* Neutral keeps the petals' gold where ACES bleaches bright yellow toward cream */
   renderer.toneMapping = THREE.NeutralToneMapping;
