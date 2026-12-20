@@ -12,12 +12,21 @@ const DARK = matchMedia('(prefers-color-scheme:dark)');
 const REDUCED = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const D2R = Math.PI / 180;
 
-let renderer = null;
-try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { /* no WebGL */ }
-if (renderer && SF) start();
-else if (SF && SF.fallback) SF.fallback();
+/* Fast first load: the page (sky, text, buttons) paints and becomes usable first. Only after the browser
+   has finished loading and has a quiet moment do we build the flower, compile its shaders off the main path,
+   draw one frame, and then fade it in ("ready"). Until then nothing here blocks the page. */
+const pageLoaded = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }));
+const idle = () => new Promise((r) => ('requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 1200 }) : setTimeout(r, 200)));
+const painted = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-function start() {
+pageLoaded.then(painted).then(idle).then(() => {
+  let renderer = null;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { /* no WebGL */ }
+  if (renderer && SF) start(renderer);
+  else if (SF && SF.fallback) SF.fallback();
+});
+
+async function start(renderer) {
   setupRenderer(renderer, { low: LOW });
   renderer.setClearColor(0x000000, 0);
   stage.appendChild(renderer.domElement);
@@ -40,24 +49,29 @@ function start() {
   function exposure() { renderer.toneMappingExposure = DARK.matches ? base * .78 : base; }
   exposure(); DARK.addEventListener && DARK.addEventListener('change', exposure);
 
-  let px = 0, py = 0, shown = false;
+  // compile every shader before the first visible frame, so the fade-in never stutters
+  try { if (renderer.compileAsync) await renderer.compileAsync(scene, camera); } catch (e) { /* compiles on first render instead */ }
+
+  let px = 0, py = 0, shown = false, born = -1;
   SF.onFrame = (cur, dt, T) => {
+    if (born < 0) born = T;
+    const intro = REDUCED ? 1 : Math.min(1, (T - born) / 1.6), rise = 1 - Math.pow(1 - intro, 3);
     const Hw = 2 * camera.position.z * Math.tan(camera.fov * D2R / 2), Ww = Hw * camera.aspect;
     const pxw = H / Hw, sc = cur.s * Math.min(W, H) / (flower.DIAMETER * pxw);
-    const idle = REDUCED ? 0 : 1, k = 1 - Math.exp(-dt * 3);
+    const sway = REDUCED ? 0 : 1, k = 1 - Math.exp(-dt * 3);
     px += (SF.px - px) * k; py += (SF.py - py) * k;
 
     flower.setPose({
-      x: cur.x * Ww / 2, y: cur.y * Hw / 2 + Math.sin(T * .7) * .03 * sc * idle, scale: sc,
-      rx: cur.rx * D2R + py * .3 + Math.sin(T * .55) * .02 * idle,
-      ry: cur.ry * D2R + px * .45 + Math.sin(T * .4) * .03 * idle,
-      rz: -cur.rz * D2R + Math.sin(T * .45) * .02 * idle,
+      x: cur.x * Ww / 2, y: cur.y * Hw / 2 + Math.sin(T * .7) * .03 * sc * sway - (1 - rise) * .6 * sc, scale: sc * (.92 + .08 * rise),
+      rx: cur.rx * D2R + py * .3 + Math.sin(T * .55) * .02 * sway,
+      ry: cur.ry * D2R + px * .45 + Math.sin(T * .4) * .03 * sway,
+      rz: -cur.rz * D2R + Math.sin(T * .45) * .02 * sway,
     });
-    flower.setOpen(cur.open, T, { bloom: !REDUCED, flutter: idle });
-    flower.updateStem(Math.min(-Hw / 2 - 1.2, flower.head.position.y - 7 * sc), { T, sway: idle });
+    flower.setOpen(cur.open * (.55 + .45 * rise), T, { bloom: !REDUCED, flutter: sway });
+    flower.updateStem(Math.min(-Hw / 2 - 1.2, flower.head.position.y - 7 * sc), { T, sway: sway });
     light.follow(flower, camera);
 
     renderer.render(scene, camera);
-    if (!shown) { shown = true; requestAnimationFrame(() => stage.classList.add('gl')); }
+    if (!shown) { shown = true; SF.ready && SF.ready(); }
   };
 }
