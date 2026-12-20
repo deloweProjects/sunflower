@@ -343,7 +343,7 @@ body.leaving .page,body.leaving #stage{transition:opacity .6s,transform .8s cubi
 <div class="page">
 <header class="hero" id="top"
   data-pose='{"x":0.42,"y":-0.02,"s":0.84,"rx":-4,"ry":-18,"rz":0,"open":1,"o":1}'
-  data-pose-m='{"x":0.14,"y":0.36,"s":1.2,"rx":-6,"ry":-10,"rz":0,"open":1,"o":1}'>
+  data-pose-m='{"x":0.14,"y":0.54,"s":1.04,"rx":-6,"ry":-10,"rz":0,"open":1,"o":1}'>
   <div class="pollen" aria-hidden="true">
     <i style="left:9%;--t:19s;--dl:1s;--mx:60px;width:3px;height:3px"></i>
     <i style="left:22%;--t:24s;--dl:5s;--mx:40px;width:2px;height:2px"></i>
@@ -587,6 +587,8 @@ var REDUCED = matchMedia('(prefers-reduced-motion:reduce)').matches;
     anchors = [].slice.call(document.querySelectorAll('[data-pose]')).map(function (el) {
       var j = JSON.parse((mobile && el.getAttribute('data-pose-m')) || el.getAttribute('data-pose')), p = {}, r = el.getBoundingClientRect();
       KEYS.forEach(function (k) { p[k] = k in j ? j[k] : DEF[k]; });
+      // shorter phones: the hero text keeps its size, so shrink the flower to stay clear of it
+      if (mobile && el.id === 'top') p.s *= Math.max(.72, Math.min(1, innerHeight / innerWidth / 2.17));
       var y = r.top + scrollY + (el.classList.contains('pm') ? 0 : Math.min(r.height, innerHeight * 1.2) / 2);
       return { y: Math.max(innerHeight / 2, Math.min(maxC, y)), p: p, lin: !!j.lin };
     }).sort(function (a, b) { return a.y - b.y; });
