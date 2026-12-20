@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+# the product pages live on their own subdomains; these paths are copies of them
+Disallow: /linc/
+Disallow: /amazwi/
+Disallow: /cv/
+Disallow: /flower-lab.html
+
+Sitemap: https://www.sunflower.co.zw/sitemap.xml
